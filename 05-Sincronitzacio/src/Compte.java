@@ -5,6 +5,8 @@ public class Compte {
     private static final Compte instancia = new Compte();
 
     private Compte() {
+        
+
     }
 
     public static Compte getInstance() {

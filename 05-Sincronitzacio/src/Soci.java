@@ -6,5 +6,7 @@ public class Soci extends Thread {
     public Soci(String name) {
         super(name);
         compte = Compte.getInstance();
-    }
+
+        
+    } 
 }
