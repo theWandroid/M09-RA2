@@ -16,6 +16,8 @@ public class Assistent extends Thread {
         try {
             while (!isInterrupted()) {
                 if (random.nextBoolean()) {
+                //if (random.nextInt(100) < 70) {
+                //if (random.nextInt(100) < 30) {
                     esdeveniment.ferReserva(this);
                 } else {
                     esdeveniment.cancelaReserva(this);
