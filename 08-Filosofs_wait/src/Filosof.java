@@ -25,6 +25,7 @@ public class Filosof extends Thread {
         try {
             while (!isInterrupted()) {
                 pensar();
+                menjar();
             }
 
         } catch (InterruptedException e) {
@@ -52,7 +53,7 @@ public class Filosof extends Thread {
                 segona.deixar(numero);
             }
         }finally{
-            segona.deixar(numero);
+            primera.deixar(numero);
         }
     }
 }
