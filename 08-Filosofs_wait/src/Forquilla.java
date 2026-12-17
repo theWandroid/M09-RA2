@@ -21,4 +21,19 @@ public class Forquilla {
     public void setPropietari(int propietari) {
         this.propietari = propietari;
     }
+
+    public synchronized void agafar(int numeroFilosof)throws InterruptedException{
+        while(propietari != LLIURE){
+            wait();
+        }
+        propietari = numeroFilosof;
+    }
+
+    public synchronized void deixar(int numeroFilosof){
+        if(propietari != numeroFilosof){
+            throw new IllegalStateException("El filòsof no és propietari d'aquesta forquilla");
+        }
+        propietari = LLIURE;
+        notifyAll();
+    }
 }
