@@ -1,39 +1,23 @@
-
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class Forquilla {
 
-    private static final int LLIURE = -1;
+    private final int num;
+    private final ReentrantLock bloqueig = new ReentrantLock(true);
 
-    private final int numero;
-    private int propietari;
-
-    private final Lock pany = new ReentrantLock();
-
-    private final Condition disponible = pany.newCondition();
-
-    public Forquilla(int numero) {
-        this.numero = numero;
-        this.propietari = LLIURE;
-
+    public Forquilla(int num) {
+        this.num = num;
     }
 
-    public int getNumero() {
-        return numero;
+    public int getNum() {
+        return num;
     }
 
-    public void agafar(int numeroFilosof) throws InterruptedException {
-        pany.lockInterruptibly();
-        try {
-            while (propietari != LLIURE) {
-                disponible.await();
-            }
-            propietari = numeroFilosof;
-        } finally {
-            pany.unlock();
-        }
+    public void agafar() throws InterruptedException {
+        bloqueig.lockInterruptibly();
     }
 
+    public void deixar() {
+        bloqueig.unlock();
+    }
 }
